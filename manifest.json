@@ -1,13 +1,23 @@
 {
   "manifest_version": 3,
   "name": "AliExpress - Hide Choice / Bundles",
-  "version": "3.0",
+  "version": "3.9",
   "description": "Floating button on AliExpress search pages that hides Choice products and bundle deals. Runs locally, no network requests.",
   "content_scripts": [
     {
-      "matches": ["https://*.aliexpress.com/*", "https://*.aliexpress.us/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://*.aliexpress.com/*",
+        "https://*.aliexpress.us/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }
