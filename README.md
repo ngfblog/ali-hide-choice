@@ -32,7 +32,7 @@ To update, download the new version over the same folder and click the reload ic
 - Finds product cards with `.search-item-card-wrapper-gallery` (fallback: `.search-card-item`). Cards elsewhere on the page (store pages, item pages, "More to love") are found from their product links.
 - **Bundles:** the card links to a `BundleDeals` URL, or its text contains a known bundle phrase.
 - **Choice:** the card has a known Choice badge image, or a generic fallback (an image or class containing "choice", or a "Choice" text label).
-- **Brand+:** the card has a known Brand+ badge image, or another small badge image that is not Choice (the image differs between page languages). Brand+ is a different badge from Choice, so it has its own mode.
+- **Brand+:** the card has a known Brand+ badge image, or another small badge image that is not Choice (the image differs between page languages). Brand+ is a different badge from Choice, so it has its own checkbox.
 - Hiding uses a data attribute plus a CSS rule, and every card is re-checked on each scan, because AliExpress reuses card elements when paging.
 
 ## If cards are not hidden
