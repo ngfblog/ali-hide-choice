@@ -18,11 +18,15 @@
   const BUNDLE_LINK = 'a[href*="BundleDeals"]';
   const BUNDLE_TEXTS = [
     'bundle deal', 'pack deals', 'packs de ofertas', 'ofertas de paquete',
-    'pacotes de ofertas', 'offres groupées', '组合优惠', 'バンドル', '번들'
+    'pacotes de ofertas', 'offres groupées', '组合优惠', 'バンドル', '번들', 'מבצעי מארזים'
   ];
 
-  // Known Choice badge image fingerprint (part of the badge image URL; may change over time)
-  const CHOICE_IMG_ID = 'S1887a285b60743859ac7bdbfca5e0896Z';
+  // Known Choice badge image fingerprints (part of the badge image URL; AliExpress changes
+  // these over time). The first one was verified on a live Hebrew search page on 2026-12-05.
+  const CHOICE_IMG_IDS = [
+    'Sae0c0600de94452098cffef4d35d77a1E',
+    'S1887a285b60743859ac7bdbfca5e0896Z'
+  ];
 
   let mode = Math.max(0, MODES.indexOf(localStorage.getItem(STORE_KEY)));
 
@@ -72,7 +76,7 @@
 
   // Choice badge: known image fingerprint, then generic image / text / class hints
   function isChoice(card) {
-    if (card.querySelector(`img[src*="${CHOICE_IMG_ID}"]`)) return true;
+    if (CHOICE_IMG_IDS.some((id) => card.querySelector(`img[src*="${id}"]`))) return true;
     for (const img of card.querySelectorAll('img')) {
       const src = (img.currentSrc || img.src || '').toLowerCase();
       const alt = (img.alt || '').toLowerCase();
